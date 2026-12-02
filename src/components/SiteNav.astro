@@ -1,0 +1,94 @@
+---
+// Both navs render; CSS picks one at 976px, the width the old site switched
+// at with react-responsive.
+import './SiteNav.scss';
+import { NAV_ITEMS } from '../data/navData';
+import CbaLogo from './icons/CbaLogo.astro';
+import ExternalLink from './icons/ExternalLink.astro';
+import ThemeButton from './ThemeButton.astro';
+import { normalizePath, pageTitle } from '../data/site';
+
+const path = normalizePath(Astro.url.pathname);
+const isActive = (route: string) => route === path;
+const routeTitle = pageTitle(path);
+
+const mobileItems = [{ id: -1, title: 'Home', route: '/' }, ...NAV_ITEMS];
+---
+
+{/* The navs persist across page changes; src/scripts/nav-state.ts moves the
+current-page marks and the mobile page title when a new page arrives. */}
+<header class="desktop-nav" transition:persist="desktop-nav">
+  <nav class="desktop-nav__inner">
+    <a href="/" class="desktop-nav__logo" style="--i: 0" aria-label="Go to homepage">
+      <CbaLogo label="Chase Bliss Audio" />
+    </a>
+    <ul class="desktop-nav__list">
+      {
+        NAV_ITEMS.map(({ title, route, external }, index) => (
+          <li
+            class:list={['desktop-nav__item', { 'is-active': isActive(route) }]}
+            style={`--i: ${index + 1}`}
+          >
+            <a
+              href={route}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              aria-current={isActive(route) ? 'page' : undefined}
+            >
+              {title}
+              {external && <ExternalLink class="desktop-nav__external" />}
+            </a>
+          </li>
+        ))
+      }
+      <li class="desktop-nav__theme" style={`--i: ${NAV_ITEMS.length + 1}`}>
+        <ThemeButton />
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<header class="mobile-bar" transition:persist="mobile-bar">
+  <a href="/" class="mobile-bar__logo" aria-label="Go to homepage">
+    <CbaLogo label="Chase Bliss Audio" />
+  </a>
+  <p class="mobile-bar__route" data-route-title>{routeTitle}</p>
+</header>
+
+<nav class="mobile-nav" aria-label="Site" transition:persist="mobile-nav">
+  <div class="mobile-nav__pill">
+    <button
+      type="button"
+      class="mobile-nav__burger"
+      aria-expanded="false"
+      aria-controls="mobile-sheet"
+      data-menu-toggle
+    >
+      <span class="visually-hidden">Menu</span>
+      <span class="mobile-nav__bars" aria-hidden="true"><span></span></span>
+    </button>
+    <ThemeButton />
+  </div>
+  <ul class="mobile-nav__sheet" id="mobile-sheet" inert>
+    {
+      mobileItems.map(({ title, route, external }) => (
+        <li>
+          <a
+            href={route}
+            class:list={{ 'is-active': isActive(route) }}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            aria-current={isActive(route) ? 'page' : undefined}
+          >
+            {title}
+            {external && <ExternalLink class="mobile-nav__external" />}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  import '../scripts/menu.ts';
+</script>

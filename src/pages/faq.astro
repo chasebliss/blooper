@@ -1,0 +1,65 @@
+---
+import { marked } from "marked";
+import Base from "../layouts/Base.astro";
+import { faqData } from "../data/faqData";
+import { slugify } from "../data/site";
+import "./faq.scss";
+
+// The answers are markdown with single-newline breaks, as react-markdown
+// with remark-breaks rendered them. Questions drop their old '######'.
+marked.use({ gfm: true, breaks: true });
+const faqs = faqData.map(({ question, answer }) => {
+  const text = question.replace(/^#+\s*/, "");
+  return { id: slugify(text), question: text, answer: marked.parse(answer) as string };
+});
+---
+
+<Base title="FAQ - Blooper">
+  <section class="faq">
+    <div class="faq__outer">
+      <div class="faq__inner">
+        <h1 class="faq__title">FAQ&apos;s</h1>
+        <div class="faq__list">
+          {
+            faqs.map((faq) => (
+              <details class="faq__item" id={faq.id}>
+                <summary>
+                  <span class="faq__question">{faq.question}</span>
+                  <svg
+                    class="faq__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m4.5 15.75 7.5-7.5 7.5 7.5"
+                    />
+                  </svg>
+                </summary>
+                <div class="faq__answer" set:html={faq.answer} />
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // A link to /faq#some-question opens that answer.
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = id ? document.getElementById(id) : null;
+    if (item instanceof HTMLDetailsElement) {
+      item.open = true;
+      item.scrollIntoView({ block: "start" });
+    }
+  };
+  document.addEventListener("astro:page-load", openFromHash);
+  window.addEventListener("hashchange", openFromHash);
+</script>

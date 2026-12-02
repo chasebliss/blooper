@@ -1,0 +1,36 @@
+@use "../styles/mq" as *;
+
+.modifier-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 18rem;
+}
+
+.modifier-card__figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  img {
+    min-width: 8rem;
+    max-height: 8rem;
+    object-fit: contain;
+  }
+}
+
+.modifier-card__text {
+  font-size: calc((1.2 - 1) * 1.2vw + 1rem);
+}
+
+.modifier-card__actions {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+
+  @include up(lg) {
+    justify-content: flex-start;
+  }
+}

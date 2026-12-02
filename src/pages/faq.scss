@@ -1,0 +1,151 @@
+@use "../styles/mq" as *;
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.faq__outer {
+  position: relative;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @include up(sm) {
+    padding-block: 4rem;
+  }
+
+  @include up(lg) {
+    padding-top: 3rem;
+    padding-inline: 2rem;
+  }
+}
+
+.faq__inner {
+  position: relative;
+  z-index: 40;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.faq__title {
+  max-width: none;
+  padding-bottom: 2rem;
+  font-size: 6rem;
+  line-height: 1;
+  font-weight: 600;
+  text-align: center;
+
+  // Shown from desktop up, as before; below that it stays in the outline
+  // for screen readers.
+  @media (max-width: 975.98px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.faq__list {
+  margin: 1.5rem 0 4rem;
+}
+
+.faq__item {
+  padding-top: 1.5rem;
+  scroll-margin-top: 7rem;
+  // The old answer's 0.5rem margins showed even when it was closed.
+  margin-bottom: 0.5rem;
+
+  & + & {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] summary {
+    font-style: italic;
+  }
+}
+
+// Styled as the old <h6>, without putting a heading inside the summary.
+.faq__question {
+  flex-grow: 1;
+  padding-top: 0.5rem;
+  padding-bottom: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+}
+
+.faq__chevron {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding-right: 0.5rem;
+  // Points down when closed, up when open.
+  transform: rotate(180deg);
+  transition: transform var(--duration-base) var(--ease-out);
+
+  [open] > summary > & {
+    transform: rotate(0deg);
+  }
+}
+
+.faq__answer {
+  margin: 0 0.5rem 0 1.5rem;
+  padding-right: 3rem;
+
+  p {
+    padding-bottom: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  a {
+    font-style: italic;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+// Answers slide open where the browser can animate to auto height;
+// elsewhere they open at once.
+.faq__item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq__item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq__item::details-content {
+    transition:
+      block-size var(--duration-base) var(--ease-out),
+      content-visibility var(--duration-base) var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+}

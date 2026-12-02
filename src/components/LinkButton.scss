@@ -1,0 +1,22 @@
+.link-button {
+  display: inline-block;
+  width: 8rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.5;
+  text-align: center;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  &.is-light {
+    border-color: var(--paper);
+  }
+
+  &:hover {
+    font-style: italic;
+    backdrop-filter: blur(4px);
+    background: var(--hover-tint);
+  }
+}

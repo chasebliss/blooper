@@ -1,0 +1,95 @@
+@use "../styles/mq" as *;
+
+.heading {
+  margin-inline: 7vw;
+
+  @include up(lg) {
+    margin-top: 2rem;
+  }
+}
+
+.heading__title {
+  display: none;
+  padding-bottom: 0.5rem;
+  font-size: calc((3.2 - 1) * 1vw + 1rem);
+  line-height: 1.5;
+  font-weight: 200;
+
+  @include up(lg) {
+    display: block;
+  }
+}
+
+.heading__subheading {
+  font-weight: 900;
+}
+
+.heading__body {
+  display: flex;
+  flex-direction: column;
+
+  @include up(lg) {
+    flex-direction: row;
+  }
+}
+
+.heading__figure {
+  position: relative;
+  width: 12rem;
+  margin-inline: auto;
+  padding-bottom: 2rem;
+
+  @include up(lg) {
+    width: 14rem;
+    margin-inline: 0;
+    padding-bottom: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.heading__images {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
+
+  @include up(lg) {
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  img {
+    width: 64px;
+    height: auto;
+  }
+}
+
+.heading__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+
+  @include up(lg) {
+    gap: 4rem;
+
+    &.has-images {
+      padding-left: 4rem;
+    }
+  }
+
+  p {
+    max-width: 40ch;
+    // 2.5rem suits the 28px desktop size; at the 22px phone size it gaps.
+    line-height: 1.6;
+
+    @include up(md) {
+      line-height: 2.5rem;
+    }
+  }
+}

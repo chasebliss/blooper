@@ -1,0 +1,14 @@
+// Page wrappers shared by the content pages.
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.page__heading {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+}

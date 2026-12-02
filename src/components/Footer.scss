@@ -1,0 +1,80 @@
+@use "../styles/mq" as *;
+
+.footer {
+  font-family: var(--font-sans);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 3rem;
+  margin-inline: 7vw;
+  padding-bottom: 4rem;
+
+  @include up(md) {
+    flex-direction: row;
+    padding-bottom: 6rem;
+  }
+
+  // Room for the mobile nav pill, so it never sits over the last links.
+  @include mobile-nav {
+    padding-bottom: 8rem;
+  }
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @include up(md) {
+    justify-content: flex-start;
+  }
+}
+
+.footer__mark {
+  width: 150px;
+  height: fit-content;
+  padding-bottom: 3rem;
+
+  @include up(lg) {
+    width: 200px;
+  }
+}
+
+.footer__credits {
+  max-width: 250px;
+  height: fit-content;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+
+  a {
+    height: fit-content;
+    margin-left: 0.25rem;
+    border-bottom: 1px solid var(--accent-2);
+  }
+}
+
+.footer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: fit-content;
+
+  h2 {
+    font-size: calc((1.6 - 1) * 1.2vw + 1rem);
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  li {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}

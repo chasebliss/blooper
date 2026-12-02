@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Heading from "../components/Heading.astro";
+import GridCard from "../components/GridCard.astro";
+import { homeData } from "../data/homeData";
+import "../styles/pages.scss";
+---
+
+<Base title="Blooper - Chase Bliss Audio" preload="/images/blooper-front.webp">
+  <section class="page">
+    <div class="page__heading">
+      <Heading
+        title="blooper"
+        subheading="A performance looper with additive sound design."
+        paragraphs={[
+          "This is a website to help you enjoy a rich, rewarding time with your blooper.",
+          "It does a lot and it can get pretty weird. So, get familiar with its many tricks, or use the interface to update, download, and customize.",
+        ]}
+        images={["/images/blooper-front.webp"]}
+      />
+    </div>
+    <GridCard data={homeData} backgroundImage="/images/kickstarter.webp" />
+  </section>
+</Base>

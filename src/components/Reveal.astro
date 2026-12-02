@@ -1,0 +1,16 @@
+---
+// A below-the-fold block that eases into place as it scrolls into view.
+// threshold is how much must show first. The motion is under Reveal in
+// base.scss, the trigger in src/scripts/reveal.ts.
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Tag extends HTMLTag = "div"> = Polymorphic<{ as: Tag }> & {
+  threshold?: number;
+};
+
+const { as: Tag = "div", threshold = 0.2, ...attributes } = Astro.props;
+---
+
+<Tag {...attributes} data-reveal data-threshold={threshold}>
+  <slot />
+</Tag>

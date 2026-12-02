@@ -1,0 +1,29 @@
+---
+// The outlined View / Download button. Pages (route) open in place; every
+// other link opens in a new tab, as before. label names what the button acts
+// on for screen readers ("View Manual"). light is for use on a photo.
+import "./LinkButton.scss";
+
+type Props = {
+  href?: string;
+  route?: string;
+  label?: string;
+  download?: boolean;
+  light?: boolean;
+};
+
+const { href, route, label, download = false, light = false } = Astro.props;
+const external = !route;
+---
+
+<a
+  class:list={["link-button", { "is-light": light }]}
+  href={route ?? href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  download={download || undefined}
+>
+  <slot />
+  {label && <span class="visually-hidden"> {label}</span>}
+  {external && !download && <span class="visually-hidden"> (opens in a new tab)</span>}
+</a>

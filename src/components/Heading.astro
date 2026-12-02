@@ -1,0 +1,61 @@
+---
+// A page's opening: the page name, its tagline (the page's h1), Bloop Troop
+// images, and up to two paragraphs. A slot after the paragraphs takes extras,
+// such as links into the page's guides.
+import "./Heading.scss";
+
+type Props = {
+  title: string;
+  subheading: string;
+  paragraphs?: string[];
+  images?: string[];
+};
+
+const { title, subheading, paragraphs = [], images = [] } = Astro.props;
+const single = images.length === 1;
+---
+
+<div class="heading">
+  <p class="heading__title">{title}</p>
+  <h1 class="heading__subheading">{subheading}</h1>
+  <div class="heading__body">
+    {
+      single ? (
+        <figure class="heading__figure">
+          <img
+            src={images[0]}
+            width="128"
+            height="64"
+            alt=""
+            fetchpriority="high"
+          />
+        </figure>
+      ) : (
+        images.length > 0 && (
+          <div class="heading__images">
+            {images.map((src) => (
+              <img
+                src={src}
+                width="64"
+                height="64"
+                alt=""
+              />
+            ))}
+          </div>
+        )
+      )
+    }
+    {
+      paragraphs.length > 0 && (
+        <div
+          class:list={["heading__text", { "has-images": images.length > 0 }]}
+        >
+          {paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</div>

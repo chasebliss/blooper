@@ -1,53 +1,20 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# blooper.chasebliss.com
 
-## Getting Started
+Owner resources for Blooper by Chase Bliss: guides, the Bloop Troop modifiers, MIDI, and FAQ.
 
-First, install npm packages:
+Built with [Astro](https://astro.build) and SCSS. Deploys to the `blooper` project on the `chase-bliss-projects` Vercel team.
+
+## Develop
 
 ```bash
 npm install
-# or
-yarn
+npm run dev     # http://localhost:4650
+npm run check   # format, types, lint
+npm run build
 ```
 
-Second, run the development server:
+## Where things live
 
-```bash
-npm run dev
-# or
-yarn dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-
-Login to Vercel
-
-```bash
-vercel login
-```
-
-Deploy test branch
-
-```bash
-vercel
-```
-
-Deploy to prod
-
-```bash
-vercel --prod
-```
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Copy and links: `src/data/*.ts`
+- Pages: `src/pages/`
+- PDFs and images: `public/`

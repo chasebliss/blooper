@@ -1,0 +1,38 @@
+// The old Tailwind screens: sm 480, md 768, lg 976, xl 1440.
+$screens: (
+  sm: 480px,
+  md: 768px,
+  lg: 976px,
+  xl: 1440px,
+);
+
+@mixin up($name) {
+  @media (min-width: map-get($screens, $name)) {
+    @content;
+  }
+}
+
+// The old site switched navs with react-responsive at max-width 976px.
+@mixin mobile-nav {
+  @media (max-width: 976px) {
+    @content;
+  }
+}
+
+@mixin desktop-nav {
+  @media (min-width: 977px) {
+    @content;
+  }
+}
+
+@mixin dark {
+  :root[data-theme="dark"] & {
+    @content;
+  }
+}
+
+@mixin light {
+  :root[data-theme="light"] & {
+    @content;
+  }
+}

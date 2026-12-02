@@ -1,0 +1,33 @@
+---
+// One Bloop Troop member: their drawing, their blurb, and their card.
+import './ModifierCard.scss';
+import LinkButton from './LinkButton.astro';
+import Reveal from './Reveal.astro';
+
+type Props = {
+  title: string;
+  description: string;
+  img: string;
+  asset: string;
+};
+
+const { title, description, img, asset } = Astro.props;
+---
+
+<Reveal as="li" class="modifier-card">
+  <figure class="modifier-card__figure">
+    <img
+      src={img}
+      alt={title}
+      width="175"
+      height="150"
+    />
+  </figure>
+  <p class="modifier-card__text" set:html={description} />
+  <div class="modifier-card__actions">
+    <LinkButton href={asset} label={`${title} card`}>View</LinkButton>
+    <LinkButton href={asset} label={`${title} card`} download>
+      Download
+    </LinkButton>
+  </div>
+</Reveal>

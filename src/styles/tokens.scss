@@ -1,0 +1,59 @@
+// Blooper tokens. Values are the old Tailwind theme (tailwind.config.js);
+// names follow the jsf token standard. Default theme is dark, as before.
+
+:root {
+  // Local extensions: the two Blooper brand colours every theme reads.
+  --paper: #fefbf6; // Tailwind's `white` in the old theme
+  --ink: #294c61; // blooperDarkBlue
+
+  --accent: #265e78; // blooperBlue
+  --accent-2: #a2cfe4; // blooperBlue01
+  --on-accent: #fefbf6;
+  --sun: #facc15; // the theme button's sun icon (Tailwind yellow-400)
+  --hover-tint: rgb(162 207 228 / 0.3); // accent-2 behind a hovered button
+  --shadow-pill:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-sheet: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  --font-sans: "Poppins", sans-serif; // nav and footer
+  // Page content. The old site asked for 'Poppins' here without loading it
+  // (next/font only reached the nav and footer), so visitors see the system
+  // sans. Kept so the migration looks the same.
+  --font-body: sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+
+  --radius-pill: 9999px;
+  --radius-24: 1.5rem;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--ink);
+  --text: var(--paper);
+  --text-muted: var(--paper);
+  --surface: var(--accent); // mobile sheet and pill
+  --border: rgb(254 251 246 / 0.4);
+  --link: var(--paper);
+  --on-pill: var(--paper); // burger bars and moon on the pill buttons
+  --nav-tint: rgb(41 76 97 / 0.7);
+  --focus: var(--accent-2);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--paper);
+  --text: var(--ink);
+  --text-muted: rgb(41 76 97 / 0.8);
+  --surface: var(--paper);
+  --border: rgb(41 76 97 / 0.4);
+  --link: var(--accent);
+  --on-pill: var(--ink);
+  --nav-tint: rgb(254 251 246 / 0.7);
+  --focus: var(--accent);
+}

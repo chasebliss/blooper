@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Heading from "../components/Heading.astro";
+import ModifierCard from "../components/ModifierCard.astro";
+import { modifiersData } from "../data/modifiersData";
+import "../styles/pages.scss";
+import "./modifiers.scss";
+---
+
+<Base title="Modifiers - Blooper">
+  <section class="page modifiers">
+    <div class="page__heading">
+      <Heading
+        title="modifiers"
+        subheading="AKA the Bloop Troop"
+        paragraphs={[
+          "The modifiers are the creative heart of blooper, allowing you to contort and reimagine your loops.",
+        ]}
+      >
+        <a
+          class="modifiers__guide"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="/resources/docs/modifier-manual.pdf"
+        >
+          Click here to download the full guide
+        </a>
+      </Heading>
+    </div>
+    <div class="modifiers__wrap">
+      <ul class="modifiers__grid">
+        {modifiersData.map((card) => <ModifierCard {...card} />)}
+      </ul>
+    </div>
+  </section>
+</Base>

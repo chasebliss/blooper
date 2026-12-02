@@ -1,0 +1,58 @@
+@use "../styles/mq" as *;
+
+.lost {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-top: 6rem;
+
+  @include up(lg) {
+    flex-direction: row;
+  }
+
+  h1 {
+    height: min-content;
+    font-size: 14vw;
+  }
+
+  .lost__lede {
+    padding-bottom: 2rem;
+    font-size: calc((1.6 - 1) * 1.2vw + 1rem);
+    font-weight: 600;
+    line-height: 1.5;
+
+    @include up(lg) {
+      padding-bottom: 4rem;
+    }
+  }
+}
+
+.lost__figure {
+  width: 100%;
+  margin-bottom: -8rem;
+  padding-top: 2rem;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15));
+
+  @include up(lg) {
+    width: 33.333%;
+  }
+
+  img {
+    height: auto;
+  }
+}
+
+.lost__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @include up(lg) {
+    width: 33.333%;
+  }
+}

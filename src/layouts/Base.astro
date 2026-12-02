@@ -1,0 +1,61 @@
+---
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '../styles/tokens.scss';
+import '../styles/base.scss';
+import SiteNav from '../components/SiteNav.astro';
+import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
+
+// preload: an image the page shows first, fetched ahead (Home's pedal).
+type Props = { title: string; preload?: string };
+
+const { title, preload } = Astro.props;
+const description = 'A performance looper with additive sound design.';
+const ogImage =
+  'https://images.squarespace-cdn.com/content/v1/622176a9b8d15d57ffbf5700/dc30d122-ba24-4732-a3cd-eaa2744c6b40/Chase+Bliss_Logo_Horizontal.png?format=1500w';
+
+// Runs before first paint: the stored theme (dark by default, as next-themes
+// had it), and a flag that the reveal script will run.
+const firstFrame = `(()=>{const r=document.documentElement;let t='dark';try{t=localStorage.getItem('theme')||'dark'}catch{}r.dataset.theme=t==='light'?'light':'dark';r.classList.add('js')})()`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={firstFrame} />
+    {/* Page changes swap the page in place, like the old Next app: the nav
+    and footer stay, and only the new page's content changes. */}
+    <ClientRouter fallback="swap" />
+    <title>{title}</title>
+    {preload && <link rel="preload" href={preload} as="image" />}
+    <link rel="icon" href="/images/favicon.ico" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Blooper by Chase Bliss" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:height" content="100" />
+    <meta property="og:url" content="https://blooper.chasebliss.com" />
+    <meta property="og:type" content="website" />
+    <meta property="twitter:image" content={ogImage} />
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:title" content="Blooper by Chase Bliss" />
+    <meta property="twitter:description" content={description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteNav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/reveal.ts';
+      import '../scripts/theme.ts';
+      import '../scripts/nav-state.ts';
+    </script>
+  </body>
+</html>

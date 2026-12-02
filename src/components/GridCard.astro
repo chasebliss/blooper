@@ -1,0 +1,66 @@
+---
+// The heart-brain mark over a rounded photo panel of guide links.
+import './GridCard.scss';
+import HeartBrain from './icons/HeartBrain.astro';
+import LinkButton from './LinkButton.astro';
+import Reveal from './Reveal.astro';
+
+type GridLink = {
+  title: string;
+  description: string;
+  link?: string;
+  route?: string;
+  downloadable?: boolean;
+};
+
+type Props = { data: GridLink[]; backgroundImage: string };
+
+const { data, backgroundImage } = Astro.props;
+---
+
+<div class="grid-card">
+  <figure class="grid-card__mark">
+    <HeartBrain label="Digital brain. Analog heart." />
+  </figure>
+  <div class="grid-card__panel">
+    <div
+      class="grid-card__photo"
+      style={`background-image: url(${backgroundImage})`}
+    >
+    </div>
+    <ul class="grid-card__list">
+      {
+        data.map((item) => (
+          <Reveal as="li" class="grid-card__item">
+            <div class="grid-card__copy">
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+            </div>
+            <div class="grid-card__actions">
+              <LinkButton
+                light
+                href={item.link}
+                route={item.route}
+                label={item.title}
+              >
+                View
+              </LinkButton>
+              {item.downloadable && (
+                <LinkButton
+                  light
+                  href={item.link}
+                  route={item.route}
+                  label={item.title}
+                  download
+                >
+                  Download
+                </LinkButton>
+              )}
+            </div>
+          </Reveal>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+

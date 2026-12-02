@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import LinkButton from '../components/LinkButton.astro';
+import './404.scss';
+---
+
+<Base title="404 - Blooper">
+  <section class="lost">
+    <figure class="lost__figure">
+      <img
+        src="/images/joel.webp"
+        width="1080"
+        height="1512"
+        alt="the incredible joel korte is here to say you're lost"
+      />
+    </figure>
+    <div class="lost__copy">
+      <h1>404</h1>
+      <p class="lost__lede">Oh boy... are you in the wrong place.</p>
+      <LinkButton route="/">Home</LinkButton>
+    </div>
+  </section>
+</Base>

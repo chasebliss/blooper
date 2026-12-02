@@ -1,0 +1,50 @@
+@use "../styles/mq" as *;
+
+.theme-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-24);
+  background: var(--accent-2);
+
+  @include up(md) {
+    border-radius: var(--radius-pill);
+  }
+
+  @include dark {
+    background: var(--ink);
+
+    @include up(lg) {
+      background: var(--accent);
+    }
+  }
+
+  svg {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+}
+
+// Sun shows in dark mode, moon in light, crossfading.
+.theme-button__sun {
+  color: var(--sun);
+  opacity: 0;
+
+  @include dark {
+    opacity: 1;
+  }
+}
+
+.theme-button__moon {
+  color: var(--on-pill);
+  opacity: 0;
+
+  @include light {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Heading from '../components/Heading.astro';
+import GridCard from '../components/GridCard.astro';
+import { midiData } from '../data/midiData';
+import '../styles/pages.scss';
+---
+
+<Base title="MIDI - Blooper">
+  <section class="page">
+    <div class="page__heading">
+      <Heading
+        title="MIDI"
+        subheading="Get your blooper talking"
+        paragraphs={[
+          'Embracing MIDI opens up a whole other side of blooper. Browse these quick references for an idea of what’s possible, and how to get going.',
+        ]}
+        images={['/images/troop/Chase-Bliss_blooper_Stutter.svg']}
+      />
+    </div>
+    <GridCard
+      data={midiData}
+      backgroundImage="/images/bottom-view-blooper.webp"
+    />
+  </section>
+</Base>

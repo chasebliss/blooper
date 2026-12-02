@@ -1,0 +1,284 @@
+@use "../styles/mq" as *;
+
+// Desktop
+
+.desktop-nav {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100px;
+  padding-inline: 4vw;
+  background: var(--nav-tint);
+  backdrop-filter: blur(12px);
+
+  @include mobile-nav {
+    display: none;
+  }
+}
+
+.desktop-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+}
+
+.desktop-nav__logo {
+  display: block;
+  width: 13rem;
+}
+
+.desktop-nav__list {
+  display: flex;
+  align-items: center;
+}
+
+.desktop-nav__item {
+  position: relative;
+  font-size: 20px;
+  letter-spacing: 1.2px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding-left: 1.25rem;
+  padding-right: 3.5vw;
+
+  &.is-active {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      font-style: normal;
+      transform: scale(1.05);
+    }
+  }
+}
+
+.desktop-nav__external {
+  width: 10px;
+  margin-left: 0.5rem;
+}
+
+// The drop-in on load that framer-motion did: each item falls 20px and fades
+// in, 50ms after the one before.
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-nav__logo,
+  .desktop-nav__item,
+  .desktop-nav__theme {
+    animation: drop-in var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i) * 50ms);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+// Mobile top bar
+
+.mobile-bar {
+  position: fixed;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 80px;
+  padding-inline: 7vw;
+  background: var(--nav-tint);
+  backdrop-filter: blur(16px);
+
+  @include desktop-nav {
+    display: none;
+  }
+}
+
+.mobile-bar__logo {
+  justify-self: start;
+  width: 10rem;
+}
+
+.mobile-bar__route {
+  justify-self: end;
+  width: fit-content;
+  padding-bottom: 0.125rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+// Mobile pill and sheet
+
+.mobile-nav {
+  position: relative;
+  z-index: 50;
+
+  @include desktop-nav {
+    display: none;
+  }
+}
+
+.mobile-nav__pill {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: -0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--on-pill);
+  box-shadow: var(--shadow-pill);
+  transform: translate(-50%, -50%);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+
+  &:has([aria-expanded="true"]) {
+    border-color: var(--border);
+    box-shadow: none;
+
+    @include dark {
+      border-color: var(--ink);
+    }
+  }
+}
+
+.mobile-nav__burger {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-2);
+
+  @include dark {
+    background: var(--ink);
+  }
+}
+
+// Three 28px bars that turn into an X, like hamburger-react's Sling.
+.mobile-nav__bars {
+  position: relative;
+  width: 28px;
+  height: 20px;
+
+  &::before,
+  &::after,
+  span {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition:
+      transform 400ms cubic-bezier(0, 0, 0, 1),
+      opacity 400ms cubic-bezier(0, 0, 0, 1);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  span {
+    top: 9px;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  [aria-expanded="true"] > & {
+    &::before {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    span {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+
+    &::after {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+.mobile-nav__sheet {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 4rem 4rem 9rem;
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+  transform: translateY(100%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  &.is-open {
+    transform: translateY(0);
+  }
+
+  li {
+    padding-block: 1rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--text);
+
+    &.is-active {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+    }
+  }
+}
+
+.mobile-nav__external {
+  width: 16px;
+  margin-left: 1rem;
+  margin-top: 0.5rem;
+}
+
+.desktop-nav,
+.mobile-bar,
+.mobile-nav {
+  font-family: var(--font-sans);
+}
+
+.desktop-nav.is-settled
+  :is(.desktop-nav__logo, .desktop-nav__item, .desktop-nav__theme) {
+  animation: none;
+}
