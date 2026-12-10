@@ -1,0 +1,22 @@
+# Deploys to Vercel on every push: main to production, other branches to preview.
+# Vercel's own Git deploys are off (vercel.json) because Jake's GitHub login
+# belongs to a Vercel account outside this team.
+name: Vercel
+
+on:
+  push:
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_Udm74U9Q0kL0q0fb1L4HJJZY
+      VERCEL_PROJECT_ID: prj_OOjaRqwNDHWqmJBYgorMv31l6O2L
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: npx --yes vercel@latest deploy --yes ${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
